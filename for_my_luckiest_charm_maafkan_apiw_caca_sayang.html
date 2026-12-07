@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For My Luckiest Charm — Maafkan Apiw, Caca Sayang</title>
+  <!-- Google Fonts: Playfair Display, Quicksand & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            maroonDark: '#4A0E17',
+            maroonMid: '#6B1420',
+            emeraldDeep: '#1B4D3E',
+            emeraldSoft: '#2E6F40',
+            creamWarm: '#FDF8F5',
+            goldSoft: '#D4AF37',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Quicksand"', '"Plus Jakarta Sans"', 'sans-serif'],
+            jakarta: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          boxShadow: {
+            'gold-glow': '0 0 26px rgba(212, 175, 55, 0.38)',
+            'clover-card': '0 14px 32px rgba(24, 4, 8, 0.48)',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Latar belakang merah maroon mewah dengan cahaya radial lembut */
+    body {
+      background:
+        radial-gradient(circle at 50% 10%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
+        radial-gradient(circle at 12% 38%, rgba(46, 111, 64, 0.16) 0%, transparent 42%),
+        radial-gradient(circle at 88% 72%, rgba(46, 111, 64, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at top center, #6B1420 0%, #4A0E17 65%, #32070E 100%);
+      color: #FDF8F5;
+      font-family: 'Quicksand', 'Plus Jakarta Sans', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Animasi mengambang halus untuk ilustrasi clover utama */
+    @keyframes floatClover {
+      0%, 100% { transform: translateY(0px) rotate(-2deg); }
+      50% { transform: translateY(-7px) rotate(2deg); }
+    }
+    .animate-float-clover {
+      animation: floatClover 4.2s ease-in-out infinite;
+    }
+
+    /* Animasi partikel clover melayang lembut di latar belakang */
+    @keyframes driftClover {
+      0% {
+        transform: translateY(-10vh) translateX(0px) rotate(0deg);
+        opacity: 0;
+      }
+      15% { opacity: 0.34; }
+      85% { opacity: 0.28; }
+      100% {
+        transform: translateY(112vh) translateX(28px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    .floating-clover-particle {
+      position: fixed;
+      top: -60px;
+      pointer-events: none;
+      z-index: 0;
+      animation: driftClover linear infinite;
+    }
+
+    /* Bentuk 4 kelopak daun clover simetris untuk grid 2x2 */
+    .leaf-tl { border-radius: 38px 38px 12px 38px; }
+    .leaf-tr { border-radius: 38px 38px 38px 12px; }
+    .leaf-bl { border-radius: 38px 12px 38px 38px; }
+    .leaf-br { border-radius: 12px 38px 38px 38px; }
+
+    .clover-leaf-card {
+      background: linear-gradient(145deg, rgba(27, 77, 62, 0.94), rgba(17, 52, 41, 0.98));
+      border: 1.5px solid rgba(212, 175, 55, 0.45);
+      transition: all 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+    }
+    .clover-leaf-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at top right, rgba(212, 175, 55, 0.14), transparent 65%);
+      pointer-events: none;
+    }
+    .clover-leaf-card:hover {
+      transform: translateY(-3px) scale(1.015);
+      border-color: #D4AF37;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.44), 0 0 20px rgba(212, 175, 55, 0.34);
+      background: linear-gradient(145deg, rgba(46, 111, 64, 0.96), rgba(27, 77, 62, 0.98));
+    }
+    .clover-leaf-card.is-read {
+      border-color: #D4AF37;
+      background: linear-gradient(145deg, rgba(46, 111, 64, 0.96), rgba(21, 63, 50, 0.98));
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Desain Tiket VIP Discord dengan lekukan sobekan tiket di sisi kiri & kanan */
+    .vip-ticket-box {
+      position: relative;
+      background: linear-gradient(135deg, #1B4D3E 0%, #245B48 48%, #4A0E17 100%);
+      border: 2px dashed #D4AF37;
+      border-radius: 24px;
+    }
+    .vip-ticket-box::before,
+    .vip-ticket-box::after {
+      content: '';
+      position: absolute;
+      top: 50%;
+      width: 24px;
+      height: 24px;
+      background-color: #540F1A;
+      border: 2px solid #D4AF37;
+      border-radius: 9999px;
+      transform: translateY(-50%);
+      z-index: 10;
+    }
+    .vip-ticket-box::before { left: -14px; }
+    .vip-ticket-box::after { right: -14px; }
+
+    /* Animasi muncul modal & kartu */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #4A0E17; }
+    ::-webkit-scrollbar-thumb { background: #D4AF37; border-radius: 9999px; }
+  </style>
+</head>
+<body class="antialiased selection:bg-goldSoft selection:text-maroonDark">
+
+  <!-- =========================================================================
+       DEFINISI SVG FOUR-LEAF CLOVER SIMETRIS (45°, 135°, 225°, 315° di titik 50,50)
+       ========================================================================= -->
+  <svg width="0" height="0" class="hidden" aria-hidden="true">
+    <defs>
+      <linearGradient id="cloverLeafGradA" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#357D49"/>
+        <stop offset="100%" stop-color="#1B4D3E"/>
+      </linearGradient>
+      <linearGradient id="cloverLeafGradB" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#2E6F40"/>
+        <stop offset="100%" stop-color="#164235"/>
+      </linearGradient>
+      <radialGradient id="cloverGoldHalo" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#D4AF37" stop-opacity="0.35"/>
+        <stop offset="100%" stop-color="#D4AF37" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Kelopak Hati Gembung Tunggal dengan ujung runcing tepat di pusat (50, 50) -->
+      <g id="plump-heart-petal">
+        <path d="M 50 50 C 42 39, 27 31, 29 18 C 30 9, 43 7, 50 17 C 57 7, 70 9, 71 18 C 73 31, 58 39, 50 50 Z"
+              stroke="#D4AF37" stroke-width="1.8" stroke-linejoin="round"/>
+        <!-- Tulang daun emas halus di bagian dalam kelopak -->
+        <path d="M 50 45 L 50 22 M 50 34 L 41 25 M 50 34 L 59 25"
+              stroke="#D4AF37" stroke-width="1.15" stroke-linecap="round" opacity="0.78"/>
+      </g>
+
+      <!-- Four-Leaf Clover Simetris di sudut 45°, 135°, 225°, 315° DENGAN Tangkai -->
+      <g id="clover-45-with-stem">
+        <!-- Tangkai melengkung anggun di bagian bawah -->
+        <path d="M 50 50 Q 50 76 64 93" fill="none" stroke="#1B4D3E" stroke-width="4.8" stroke-linecap="round"/>
+        <path d="M 50 50 Q 50 76 64 93" fill="none" stroke="#D4AF37" stroke-width="1.5" stroke-linecap="round"/>
+        <!-- 4 Kelopak Hati Simetris pada sudut diagonal 45°, 135°, 225°, 315° -->
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradA)" transform="rotate(45 50 50)"/>
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradB)" transform="rotate(135 50 50)"/>
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradA)" transform="rotate(225 50 50)"/>
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradB)" transform="rotate(315 50 50)"/>
+        <!-- Titik pusat emas manis -->
+        <circle cx="50" cy="50" r="3.8" fill="#D4AF37" stroke="#1B4D3E" stroke-width="1.1"/>
+      </g>
+
+      <!-- Four-Leaf Clover Simetris di sudut 45°, 135°, 225°, 315° TANPA Tangkai (Emblem / Partikel) -->
+      <g id="clover-45-emblem">
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradA)" transform="rotate(45 50 50)"/>
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradB)" transform="rotate(135 50 50)"/>
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradA)" transform="rotate(225 50 50)"/>
+        <use href="#plump-heart-petal" fill="url(#cloverLeafGradB)" transform="rotate(315 50 50)"/>
+        <circle cx="50" cy="50" r="3.8" fill="#D4AF37" stroke="#1B4D3E" stroke-width="1.1"/>
+      </g>
+    </defs>
+  </svg>
+
+  <!-- Container Partikel Clover Latar Belakang -->
+  <div id="clover-particles-layer" aria-hidden="true"></div>
+
+  <!-- Canvas Konfeti Perayaan -->
+  <canvas id="celebration-confetti-canvas" class="fixed inset-0 pointer-events-none z-50"></canvas>
+
+  <!-- Toast Notifikasi Halus (Pengganti alert) -->
+  <div id="toast-notification" class="fixed top-5 left-1/2 -translate-x-1/2 z-50 hidden transition-all duration-300">
+    <div class="bg-emeraldDeep border border-goldSoft text-creamWarm px-5 py-3 rounded-full shadow-gold-glow flex items-center gap-2.5 text-xs sm:text-sm font-semibold">
+      <svg width="20" height="20" viewBox="0 0 100 100" class="shrink-0">
+        <use href="#clover-45-emblem"/>
+      </svg>
+      <span id="toast-notification-text">Notifikasi</span>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       KONTEN UTAMA HALAMAN
+       ========================================================================= -->
+  <main class="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 flex flex-col items-center">
+
+    <!-- HEADER UTAMA -->
+    <header class="text-center mb-8 sm:mb-10 w-full">
+      <!-- Ikon Four-Leaf Clover Simetris di Atas Judul -->
+      <div class="inline-flex items-center justify-center mb-3 animate-float-clover">
+        <svg width="104" height="104" viewBox="0 0 100 100" class="drop-shadow-xl" aria-label="Four-Leaf Clover Simetris">
+          <circle cx="50" cy="50" r="47" fill="url(#cloverGoldHalo)"/>
+          <use href="#clover-45-with-stem"/>
+          <!-- Kilau bintang emas kecil -->
+          <path d="M 50 6 L 51.4 2.5 L 52.8 6 L 56.3 7.4 L 52.8 8.8 L 51.4 12.3 L 50 8.8 L 46.5 7.4 Z" fill="#D4AF37"/>
+          <path d="M 14 50 L 15.2 47 L 16.4 50 L 19.4 51.2 L 16.4 52.4 L 15.2 55.4 L 14 52.4 L 11 51.2 Z" fill="#D4AF37"/>
+          <path d="M 86 48 L 87.2 45 L 88.4 48 L 91.4 49.2 L 88.4 50.4 L 87.2 53.4 L 86 50.4 L 83 49.2 Z" fill="#D4AF37"/>
+        </svg>
+      </div>
+
+      <!-- Judul & Subjudul Utama -->
+      <h1 class="font-serif text-3xl sm:text-4xl md:text-[42px] font-bold text-creamWarm leading-tight tracking-tight mb-3 drop-shadow">
+        For My Luckiest Charm — <span class="text-goldSoft italic block sm:inline">Maafkan Apiw, Caca Sayang</span>
+      </h1>
+      <p class="text-creamWarm/90 text-sm sm:text-base max-w-lg mx-auto mb-5 leading-relaxed font-medium">
+        Sebuah surat kecil dan kupon permintaan maaf khusus untuk Cacaaa.
+      </p>
+
+      <!-- Lencana Progres Pembacaan 4 Kelopak -->
+      <div class="inline-flex items-center gap-3 bg-maroonDark/85 border border-goldSoft/50 px-4 py-2 rounded-full shadow-md">
+        <div class="flex items-center gap-1.5" id="progress-dots">
+          <span class="w-2.5 h-2.5 rounded-full bg-creamWarm/25 transition-all duration-300" data-dot="1"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-creamWarm/25 transition-all duration-300" data-dot="2"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-creamWarm/25 transition-all duration-300" data-dot="3"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-creamWarm/25 transition-all duration-300" data-dot="4"></span>
+        </div>
+        <span id="progress-label" class="text-xs sm:text-sm font-bold text-goldSoft tracking-wide">
+          0/4 Kelopak Dibaca
+        </span>
+      </div>
+    </header>
+
+    <!-- =========================================================================
+         MENU 4 KELOPAK CLOVER INTERAKTIF (GRID 2x2 + EMBLEM TENGAH)
+         ========================================================================= -->
+    <section aria-label="Menu Surat Permintaan Maaf untuk Caca" class="w-full max-w-2xl relative mb-6">
+      <div class="relative">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 sm:gap-4 relative z-10">
+
+          <!-- Kelopak 1: Pembuka -->
+          <button type="button" onclick="openSectionModal(1)" id="leaf-card-1"
+            class="clover-leaf-card leaf-tl text-left p-6 sm:p-7 shadow-clover-card group focus:outline-none focus:ring-2 focus:ring-goldSoft">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-maroonDark/85 border border-goldSoft/65 text-goldSoft font-serif font-bold text-base">
+                1
+              </span>
+              <span id="leaf-badge-1" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-maroonDark/70 text-creamWarm/80 border border-goldSoft/30 transition-all">
+                <span>Ketuk untuk baca</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <svg width="22" height="22" viewBox="0 0 100 100" class="shrink-0">
+                <use href="#clover-45-emblem"/>
+              </svg>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-creamWarm group-hover:text-goldSoft transition-colors">
+                Pembuka
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-creamWarm/80 leading-relaxed">
+              Pesan pembuka dari Apiw buat Caca yang paling berharga :3
+            </p>
+          </button>
+
+          <!-- Kelopak 2: Pengakuan Kesalahan -->
+          <button type="button" onclick="openSectionModal(2)" id="leaf-card-2"
+            class="clover-leaf-card leaf-tr text-left p-6 sm:p-7 shadow-clover-card group focus:outline-none focus:ring-2 focus:ring-goldSoft">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-maroonDark/85 border border-goldSoft/65 text-goldSoft font-serif font-bold text-base">
+                2
+              </span>
+              <span id="leaf-badge-2" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-maroonDark/70 text-creamWarm/80 border border-goldSoft/30 transition-all">
+                <span>Ketuk untuk baca</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-lg">💌</span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-creamWarm group-hover:text-goldSoft transition-colors">
+                Pengakuan Kesalahan
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-creamWarm/80 leading-relaxed">
+              Kejujuran & penyesalan penuh Apiw karena bikin Caca sedih.
+            </p>
+          </button>
+
+          <!-- Kelopak 3: Meminta Maaf & Evaluasi -->
+          <button type="button" onclick="openSectionModal(3)" id="leaf-card-3"
+            class="clover-leaf-card leaf-bl text-left p-6 sm:p-7 shadow-clover-card group focus:outline-none focus:ring-2 focus:ring-goldSoft">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-maroonDark/85 border border-goldSoft/65 text-goldSoft font-serif font-bold text-base">
+                3
+              </span>
+              <span id="leaf-badge-3" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-maroonDark/70 text-creamWarm/80 border border-goldSoft/30 transition-all">
+                <span>Ketuk untuk baca</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-lg">🤍</span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-creamWarm group-hover:text-goldSoft transition-colors">
+                Meminta Maaf & Evaluasi
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-creamWarm/80 leading-relaxed">
+              3 komitmen penuh Apiw untuk jadi lebih baik buat Caca.
+            </p>
+          </button>
+
+          <!-- Kelopak 4: Treat Spesial -->
+          <button type="button" onclick="openSectionModal(4)" id="leaf-card-4"
+            class="clover-leaf-card leaf-br text-left p-6 sm:p-7 shadow-clover-card group focus:outline-none focus:ring-2 focus:ring-goldSoft">
+            <div class="flex items-center justify-between mb-4">
+              <span class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-maroonDark/85 border border-goldSoft/65 text-goldSoft font-serif font-bold text-base">
+                4
+              </span>
+              <span id="leaf-badge-4" class="inline-flex items-center gap-1 text-xs font-semibold px-3 py-1 rounded-full bg-maroonDark/70 text-creamWarm/80 border border-goldSoft/30 transition-all">
+                <span>Ketuk untuk baca</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-2 mb-1.5">
+              <span class="text-lg">🎟️</span>
+              <h2 class="font-serif text-xl sm:text-2xl font-bold text-creamWarm group-hover:text-goldSoft transition-colors">
+                Treat Spesial
+              </h2>
+            </div>
+            <p class="text-xs sm:text-sm text-creamWarm/80 leading-relaxed">
+              Kupon Date Virtual via Discord bareng Apiw yang bisa di-claim kapanpun!
+            </p>
+          </button>
+
+        </div>
+
+        <!-- Emblem Four-Leaf Clover Simetris di Tengah Grid 2x2 -->
+        <div class="hidden sm:flex items-center justify-center absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 z-20 pointer-events-none select-none">
+          <div class="w-16 h-16 rounded-full bg-maroonDark border-2 border-goldSoft shadow-gold-glow flex items-center justify-center p-1.5">
+            <svg width="44" height="44" viewBox="0 0 100 100">
+              <use href="#clover-45-emblem"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tangkai Daun Semanggi Melengkung di Bawah Grid 2x2 -->
+      <div class="flex flex-col items-center justify-center -mt-1 pointer-events-none select-none relative z-0">
+        <svg width="68" height="54" viewBox="0 0 68 54" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M 34 0 Q 34 28 49 48" stroke="#1B4D3E" stroke-width="6.5" stroke-linecap="round"/>
+          <path d="M 34 0 Q 34 28 49 48" stroke="#D4AF37" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </section>
+
+    <!-- =========================================================================
+         INTERAKSI PENUTUP LUCU & MENGGEMASKAN
+         ========================================================================= -->
+    <section id="closing-section" class="w-full max-w-2xl mt-2 transition-all duration-500">
+      <div id="closing-card" class="bg-gradient-to-b from-maroonDark/90 to-maroonMid/90 border border-goldSoft/50 rounded-3xl p-6 sm:p-9 text-center shadow-clover-card relative overflow-hidden transition-all duration-500">
+
+        <!-- Banner Status Pembacaan -->
+        <div id="closing-status-pill" class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-emeraldDeep/85 border border-goldSoft/45 text-goldSoft text-xs font-semibold mb-4">
+          <svg width="16" height="16" viewBox="0 0 100 100"><use href="#clover-45-emblem"/></svg>
+          <span id="closing-status-text">Baca 4 kelopak di atas dulu atau langsung jawab di bawah ya Caca :3</span>
+        </div>
+
+        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-creamWarm mb-3">
+          Jadi, apakah Caca mau memaafkan Apiw?
+        </h3>
+
+        <!-- Gelembung Teks Godaan Lucu -->
+        <div class="flex justify-center mb-6">
+          <div id="tease-bubble" class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-maroonDark/85 border border-goldSoft/45 text-xs sm:text-sm text-goldSoft font-bold transition-all duration-200">
+            <span id="tease-caption">Pilih jawaban Caca dengan sepenuh hati yaa 🥺</span>
+          </div>
+        </div>
+
+        <!-- Kontainer Tombol Jawaban (Aman untuk posisi acak tombol Masih Ngambek) -->
+        <div id="buttons-playground" class="relative w-full min-h-[120px] sm:min-h-[110px] flex flex-col sm:flex-row items-center justify-center gap-4 rounded-2xl p-3">
+          <button type="button" id="btn-forgive" onclick="handleCacaForgives()"
+            class="px-7 py-3.5 rounded-full bg-gradient-to-r from-emeraldSoft to-emeraldDeep border-2 border-goldSoft text-creamWarm font-bold text-sm sm:text-base shadow-gold-glow hover:scale-105 active:scale-95 transition-all duration-200 cursor-pointer z-20">
+            Iya, Dimaafkan ❤️
+          </button>
+
+          <button type="button" id="btn-sulking"
+            class="px-6 py-3 rounded-full bg-maroonDark/95 border border-goldSoft/60 text-creamWarm/95 font-semibold text-xs sm:text-sm hover:bg-maroonMid transition-all duration-200 cursor-pointer select-none z-30">
+            Masih Ngambek 😤
+          </button>
+        </div>
+
+        <!-- Kartu Perayaan Manis (Muncul saat tombol "Iya, Dimaafkan ❤️" diklik) -->
+        <div id="celebration-box" class="hidden mt-4 bg-emeraldDeep/95 border-2 border-goldSoft rounded-2xl p-6 text-center shadow-gold-glow animate-pop-in">
+          <div class="inline-flex items-center justify-center gap-2 mb-3">
+            <svg width="36" height="36" viewBox="0 0 100 100"><use href="#clover-45-emblem"/></svg>
+            <span class="text-3xl">💖🎉</span>
+            <svg width="36" height="36" viewBox="0 0 100 100"><use href="#clover-45-emblem"/></svg>
+          </div>
+          <h4 class="font-serif text-xl sm:text-2xl font-bold text-goldSoft mb-2">
+            Yeay! Makasiii Caca sayangg ❤️ Yuk langsung klaim Discord date kita bareng Apiw!
+          </h4>
+          <p class="text-xs sm:text-sm text-creamWarm/95 leading-relaxed max-w-md mx-auto mb-4">
+            Apiw janji bakal lebih peka, jadi ruang aman Caca, dan selalu treat Caca dengan jauh lebih baik lagi :3
+          </p>
+
+          <!-- Ringkasan Kupon VIP jika sudah diklaim -->
+          <div id="closing-coupon-preview" class="hidden bg-maroonDark/90 border border-dashed border-goldSoft rounded-xl p-4 max-w-md mx-auto text-left text-xs sm:text-sm space-y-1.5">
+            <div class="font-bold text-goldSoft flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 100 100"><use href="#clover-45-emblem"/></svg>
+                <span>Kupon VIP Pilihan Caca:</span>
+              </span>
+              <span class="text-[10px] uppercase tracking-wider bg-emeraldDeep px-2 py-0.5 rounded-full border border-goldSoft/45">#CLOVER-CACA-APIW</span>
+            </div>
+            <p id="closing-game-line" class="text-creamWarm hidden"></p>
+            <p id="closing-movie-line" class="text-creamWarm hidden"></p>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="mt-10 text-center text-xs text-creamWarm/65 flex items-center justify-center gap-1.5">
+      <span>Dibuat khusus oleh Apiw untuk satu-satunya Four-Leaf Clover-nya, Caca</span>
+      <svg width="16" height="16" viewBox="0 0 100 100" class="inline-block">
+        <use href="#clover-45-emblem"/>
+      </svg>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       MODAL DETAIL INTERAKTIF UNTUK 4 BAGIAN
+       ========================================================================= -->
+  <div id="detail-modal" class="fixed inset-0 z-40 hidden items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="w-full max-w-xl bg-gradient-to-b from-maroonMid to-maroonDark border-2 border-goldSoft rounded-3xl shadow-2xl overflow-hidden my-auto animate-pop-in">
+
+      <!-- Header Modal -->
+      <div class="bg-emeraldDeep/95 border-b border-goldSoft/50 px-6 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div id="modal-header-icon" class="w-10 h-10 rounded-full bg-maroonDark/75 border border-goldSoft/55 flex items-center justify-center text-xl shrink-0">
+            <!-- Diisi JS -->
+          </div>
+          <div>
+            <span id="modal-step-badge" class="block text-[11px] uppercase tracking-widest text-goldSoft font-bold">
+              Kelopak 1 dari 4
+            </span>
+            <h2 id="modal-header-title" class="font-serif text-xl sm:text-2xl font-bold text-creamWarm">
+              Pembuka
+            </h2>
+          </div>
+        </div>
+        <button type="button" onclick="closeDetailModal()" aria-label="Tutup Modal"
+          class="w-9 h-9 rounded-full bg-maroonDark/75 border border-goldSoft/45 text-creamWarm hover:border-goldSoft hover:text-goldSoft flex items-center justify-center transition-colors">
+          ✕
+        </button>
+      </div>
+
+      <!-- Body Modal -->
+      <div id="modal-content-body" class="p-6 sm:p-8 text-creamWarm">
+        <!-- Konten diisi dinamis -->
+      </div>
+
+      <!-- Footer Navigasi Modal -->
+      <div class="bg-maroonDark/95 border-t border-goldSoft/35 px-6 py-4 flex items-center justify-between gap-3">
+        <button type="button" onclick="closeDetailModal()"
+          class="px-4 sm:px-5 py-2.5 rounded-full bg-transparent border border-goldSoft/65 text-creamWarm text-xs sm:text-sm font-semibold hover:bg-goldSoft/15 transition-colors">
+          ← Kembali ke Menu
+        </button>
+
+        <button type="button" id="modal-next-button" onclick="goToNextSection()"
+          class="px-5 sm:px-6 py-2.5 rounded-full bg-gradient-to-r from-emeraldSoft to-emeraldDeep border border-goldSoft text-creamWarm text-xs sm:text-sm font-bold shadow-md hover:brightness-110 transition-all">
+          Lanjut →
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // State aplikasi
+    const appState = {
+      activeSection: 1,
+      readSet: new Set(),
+      mabarChecked: false,
+      mabarGameText: '',
+      nobarChecked: false,
+      nobarMovieText: '',
+      isCouponClaimed: false,
+      teaseCounter: 0,
+      sulkScale: 1
+    };
+
+    const cuteTeaseCaptions = [
+      "Eits, nggak kena!",
+      "Jangan ngambek lama-lama dong Caca 🥺",
+      "Apiw udah siapin kupon Discord nihh :3",
+      "Tombolnya kabur tauuu~"
+    ];
+
+    // Helper membuat markup SVG Four-Leaf Clover Simetris (45°, 135°, 225°, 315°)
+    function createCloverSVG(size = 24, withStem = false) {
+      const symbolId = withStem ? '#clover-45-with-stem' : '#clover-45-emblem';
+      return `<svg width="${size}" height="${size}" viewBox="0 0 100 100" class="inline-block shrink-0"><use href="${symbolId}"/></svg>`;
+    }
+
+    // Inisialisasi partikel daun clover melayang di latar belakang
+    function spawnFloatingClovers() {
+      const layer = document.getElementById('clover-particles-layer');
+      const total = 16;
+
+      for (let i = 0; i < total; i++) {
+        const node = document.createElement('div');
+        node.className = 'floating-clover-particle';
+        const size = Math.round(22 + Math.random() * 14);
+        node.innerHTML = createCloverSVG(size, false);
+        node.style.left = `${Math.random() * 95}%`;
+        node.style.animationDuration = `${13 + Math.random() * 12}s`;
+        node.style.animationDelay = `${-Math.random() * 15}s`;
+        layer.appendChild(node);
+      }
+    }
+
+    // Toast Notifikasi lembut (tanpa alert)
+    let toastTimer;
+    function showToastMessage(msg) {
+      const container = document.getElementById('toast-notification');
+      const textEl = document.getElementById('toast-notification-text');
+      textEl.textContent = msg;
+      container.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        container.classList.add('hidden');
+      }, 3200);
+    }
+
+    // Tandai kelopak sudah dibaca
+    function markLeafRead(num) {
+      appState.readSet.add(num);
+
+      const card = document.getElementById(`leaf-card-${num}`);
+      const badge = document.getElementById(`leaf-badge-${num}`);
+      if (card) card.classList.add('is-read');
+      if (badge) {
+        badge.className = 'inline-flex items-center gap-1 text-xs font-bold px-3 py-1 rounded-full bg-goldSoft text-maroonDark shadow-sm transition-all';
+        badge.innerHTML = '<span>Dibaca ✓</span>';
+      }
+
+      const count = appState.readSet.size;
+      document.getElementById('progress-label').textContent = `${count}/4 Kelopak Dibaca`;
+
+      for (let i = 1; i <= 4; i++) {
+        const dot = document.querySelector(`[data-dot="${i}"]`);
+        if (dot && appState.readSet.has(i)) {
+          dot.classList.remove('bg-creamWarm/25');
+          dot.classList.add('bg-goldSoft', 'scale-110');
+        }
+      }
+
+      // Highlight kartu penutup ketika ke-4 kelopak telah dibaca
+      if (count === 4) {
+        const closingCard = document.getElementById('closing-card');
+        const statusText = document.getElementById('closing-status-text');
+        closingCard.classList.remove('from-maroonDark/90', 'to-maroonMid/90', 'border-goldSoft/50');
+        closingCard.classList.add('from-emeraldDeep/95', 'to-maroonDark/95', 'border-2', 'border-goldSoft', 'shadow-gold-glow');
+        statusText.textContent = 'Semua 4 Kelopak Keberuntungan Sudah Terbuka! ✨';
+      }
+    }
+
+    // Buka Modal Bagian 1 - 4
+    function openSectionModal(num) {
+      appState.activeSection = num;
+      markLeafRead(num);
+
+      const modal = document.getElementById('detail-modal');
+      const iconBox = document.getElementById('modal-header-icon');
+      const stepBadge = document.getElementById('modal-step-badge');
+      const titleBox = document.getElementById('modal-header-title');
+      const bodyBox = document.getElementById('modal-content-body');
+      const nextBtn = document.getElementById('modal-next-button');
+
+      stepBadge.textContent = `Kelopak ${num} dari 4`;
+
+      if (num === 1) {
+        iconBox.innerHTML = createCloverSVG(26, false);
+        titleBox.textContent = 'Pembuka';
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = 'Lanjut →';
+        bodyBox.innerHTML = `
+          <div class="bg-emeraldDeep/55 border border-goldSoft/45 rounded-2xl p-5 sm:p-6 relative">
+            <span class="text-3xl text-goldSoft/70 font-serif leading-none block mb-2">“</span>
+            <p class="text-base sm:text-lg leading-relaxed text-creamWarm font-medium">
+              Cacaaa sayangg, makasiii yaa udahh meluangkannn waktuu kamuuu untukk membukaa iniii :3, tauu gaaa? memilikimuuu di hiduppku serasaa sepertii nemuinn <span class="text-goldSoft font-bold">Four-Leaf Clover</span> tauuu &lt;3 — Selangkaa dann seberhargaa ituu buatt akuuuwww, makaa darii ituu apiww mauuu mintaa maaff atass kesalahann apiww sebelumnyaaa :&gt;
+            </p>
+            <div class="mt-4 flex items-center justify-end gap-1.5">
+              <span class="text-xs text-goldSoft italic font-semibold">— Dari Apiw buat Cacaaa</span>
+              ${createCloverSVG(18, false)}
+            </div>
+          </div>
+        `;
+      } else if (num === 2) {
+        iconBox.textContent = '💌';
+        titleBox.textContent = 'Pengakuan Kesalahan';
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = 'Lanjut →';
+        bodyBox.innerHTML = `
+          <div class="bg-emeraldDeep/55 border border-goldSoft/45 rounded-2xl p-5 sm:p-6 space-y-4">
+            <p class="text-sm sm:text-base leading-relaxed text-creamWarm font-medium">
+              SAYANGGKUU CINTAKUU MANISKUUU, apiwww sadarr penuhh kalauu tadii apiww salahh bangett. apiww tetapp membahass hal sensitiff yangg seharusnyaa gaa akuu bahass hinggaa sampaii akhirnyaa bikinn kamuu ngerasaa sedihh dan kesall, padahall kamuu kepikirann sehariann inii :(
+            </p>
+            <p class="text-sm sm:text-base leading-relaxed text-creamWarm font-medium border-t border-goldSoft/30 pt-4">
+              — Gaadaa alasann atauu pembenarann untukk sikapp apiww, makaa darii ituu apiww sangat menyesal karenaa sudahh kurangg pekaa dann membuatt pikirann cacaa tergangguuu sehingga sedihh dan kesall dann malahh nambah pikirann :(
+            </p>
+          </div>
+        `;
+      } else if (num === 3) {
+        iconBox.textContent = '🤍';
+        titleBox.textContent = 'Meminta Maaf & Evaluasi';
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = 'Lanjut →';
+        bodyBox.innerHTML = `
+          <p class="text-sm sm:text-base leading-relaxed text-creamWarm font-medium mb-5">
+            Maafkann apiww yaa cacaa sayanggg. Dariii kejadiann inii apiww evaluasii dirii dann berkomitmenn penuhhh untukk lebihh baikk kedepannyaaa sepertiii
+          </p>
+          <ol class="space-y-3.5">
+            <li class="bg-emeraldDeep/60 border border-goldSoft/45 rounded-2xl p-4 flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-goldSoft text-maroonDark font-bold text-sm flex items-center justify-center shrink-0">1</span>
+              <span class="text-sm sm:text-base font-semibold text-creamWarm">
+                Lebihh pekaa terhadap perasaan kamuu
+              </span>
+            </li>
+            <li class="bg-emeraldDeep/60 border border-goldSoft/45 rounded-2xl p-4 flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-goldSoft text-maroonDark font-bold text-sm flex items-center justify-center shrink-0">2</span>
+              <span class="text-sm sm:text-base font-semibold text-creamWarm">
+                Menjadii ruang amanmuu
+              </span>
+            </li>
+            <li class="bg-emeraldDeep/60 border border-goldSoft/45 rounded-2xl p-4 flex items-center gap-3.5">
+              <span class="w-8 h-8 rounded-full bg-goldSoft text-maroonDark font-bold text-sm flex items-center justify-center shrink-0">3</span>
+              <span class="text-sm sm:text-base font-semibold text-creamWarm">
+                Memperbaikii apiww treat kamuu
+              </span>
+            </li>
+          </ol>
+        `;
+      } else if (num === 4) {
+        iconBox.textContent = '🎟️';
+        titleBox.textContent = 'Treat Spesial';
+        nextBtn.classList.remove('hidden');
+        nextBtn.textContent = 'Ke Pertanyaan Penutup ↓';
+        renderTreatTicketModal(bodyBox);
+      }
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // Render Bagian 4: Tiket VIP Discord & Ringkasan Klaim
+    function renderTreatTicketModal(container) {
+      if (appState.isCouponClaimed) {
+        const chosenGame = appState.mabarChecked ? (appState.mabarGameText.trim() || 'Game Bebas Pilihan Caca') : null;
+        const chosenMovie = appState.nobarChecked ? (appState.nobarMovieText.trim() || 'Film / Genre Bebas Pilihan Caca') : null;
+
+        container.innerHTML = `
+          <div class="text-center mb-3.5">
+            <span class="inline-block text-xs font-bold text-goldSoft bg-emeraldDeep/90 border border-goldSoft/50 px-4 py-1.5 rounded-full">
+              📸 Yuk screenshot kartu tiket VIP ini dan kirim balik ke Apiw ya sayang!
+            </span>
+          </div>
+
+          <div class="vip-ticket-box p-5 sm:p-6 shadow-gold-glow text-creamWarm relative overflow-hidden">
+            <!-- Watermark Clover Simetris di Latar Belakang Tiket -->
+            <div class="absolute -right-6 -bottom-6 opacity-15 pointer-events-none">
+              ${createCloverSVG(140, false)}
+            </div>
+
+            <!-- Header Tiket VIP -->
+            <div class="flex items-center justify-between border-b border-dashed border-goldSoft/65 pb-3.5 mb-4 relative z-10">
+              <div class="flex items-center gap-2.5">
+                ${createCloverSVG(34, false)}
+                <div>
+                  <span class="text-[10px] uppercase tracking-widest text-goldSoft font-bold block">Four-Leaf Clover VIP Coupon</span>
+                  <h3 class="font-serif text-lg sm:text-xl font-bold text-creamWarm">DISCORD VIRTUAL DATE</h3>
+                </div>
+              </div>
+              <div class="text-right">
+                <span class="inline-block bg-goldSoft text-maroonDark font-extrabold text-[10px] px-2.5 py-1 rounded tracking-wider">
+                  #CLOVER-CACA-APIW
+                </span>
+              </div>
+            </div>
+
+            <!-- Pilihan Date Caca -->
+            <div class="space-y-3 mb-4 relative z-10">
+              ${chosenGame ? `
+                <div class="bg-maroonDark/85 border border-goldSoft/50 rounded-xl p-3.5">
+                  <div class="text-xs text-goldSoft font-bold mb-0.5">🎮 Main Game Bareng (Mabar) via Discord</div>
+                  <div class="text-sm sm:text-base font-bold text-creamWarm">${escapeHTML(chosenGame)}</div>
+                </div>
+              ` : ''}
+
+              ${chosenMovie ? `
+                <div class="bg-maroonDark/85 border border-goldSoft/50 rounded-xl p-3.5">
+                  <div class="text-xs text-goldSoft font-bold mb-0.5">🎬 Nonton Film Bareng (Nobar) via Discord</div>
+                  <div class="text-sm sm:text-base font-bold text-creamWarm">${escapeHTML(chosenMovie)}</div>
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Status & Stempel Validitas -->
+            <div class="border-t border-dashed border-goldSoft/65 pt-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-[11px] relative z-10">
+              <span class="inline-flex items-center gap-1.5 text-goldSoft font-extrabold tracking-wide">
+                ${createCloverSVG(16, false)}
+                <span>VALID KAPANPUN — KHUSUS CACA SAYANG</span>
+              </span>
+              <span class="text-creamWarm/85 font-semibold">Issued by Apiw ❤️</span>
+            </div>
+          </div>
+
+          <div class="mt-4 text-center">
+            <button type="button" onclick="resetCouponForm()"
+              class="text-xs font-semibold text-goldSoft underline hover:text-creamWarm transition-colors">
+              ✎ Ubah Pilihan Game / Film
+            </button>
+          </div>
+        `;
+      } else {
+        container.innerHTML = `
+          <p class="text-xs sm:text-sm leading-relaxed text-creamWarm font-medium mb-4">
+            TRICK OR TREATT! ehh iyaa bukann Halloween XIXIXIXIXI :V, nahh sayangg karenaa apiww salahh maka darii ituu apiww mauu ngasihh kamuu KUPONN DATEE VIRTUAL VIA DISCORD BERSAMAA APIWW! kamuu bisaa claimm kapannpunn yang kamuu mauuu :3
+          </p>
+
+          <div class="vip-ticket-box p-5 sm:p-6 shadow-clover-card space-y-4">
+            <div class="flex items-center justify-between border-b border-dashed border-goldSoft/60 pb-2.5">
+              <span class="inline-flex items-center gap-1.5 text-xs font-bold tracking-wider uppercase text-goldSoft">
+                ${createCloverSVG(20, false)}
+                <span>Kupon Date Virtual Discord</span>
+              </span>
+              <span class="bg-goldSoft text-maroonDark text-[10px] font-extrabold px-2.5 py-0.5 rounded">#CLOVER-CACA-APIW</span>
+            </div>
+
+            <!-- Opsi 1: Main Game Bareng (Mabar) via Discord -->
+            <div class="bg-maroonDark/85 border ${appState.mabarChecked ? 'border-goldSoft' : 'border-goldSoft/40'} rounded-2xl p-4 transition-all">
+              <label class="flex items-center justify-between cursor-pointer select-none gap-2">
+                <span class="flex items-center gap-2 font-bold text-xs sm:text-sm text-creamWarm">
+                  <span class="text-base">🎮</span>
+                  <span>Main Game Bareng (Mabar) via Discord</span>
+                </span>
+                <input type="checkbox" id="checkbox-mabar" ${appState.mabarChecked ? 'checked' : ''}
+                  onchange="handleOptionToggle('mabar', this.checked)"
+                  class="w-5 h-5 accent-goldSoft rounded cursor-pointer shrink-0" />
+              </label>
+              <div class="mt-3">
+                <input type="text" id="input-mabar-game" value="${escapeHTML(appState.mabarGameText)}"
+                  oninput="handleOptionInput('mabar', this.value)"
+                  placeholder="Ketik judul game yang Caca mau mainin..."
+                  class="w-full bg-maroonMid/90 border border-goldSoft/45 focus:border-goldSoft rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-creamWarm placeholder-creamWarm/50 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Opsi 2: Nonton Film Bareng (Nobar) via Discord -->
+            <div class="bg-maroonDark/85 border ${appState.nobarChecked ? 'border-goldSoft' : 'border-goldSoft/40'} rounded-2xl p-4 transition-all">
+              <label class="flex items-center justify-between cursor-pointer select-none gap-2">
+                <span class="flex items-center gap-2 font-bold text-xs sm:text-sm text-creamWarm">
+                  <span class="text-base">🎬</span>
+                  <span>Nonton Film Bareng (Nobar) via Discord</span>
+                </span>
+                <input type="checkbox" id="checkbox-nobar" ${appState.nobarChecked ? 'checked' : ''}
+                  onchange="handleOptionToggle('nobar', this.checked)"
+                  class="w-5 h-5 accent-goldSoft rounded cursor-pointer shrink-0" />
+              </label>
+              <div class="mt-3">
+                <input type="text" id="input-nobar-movie" value="${escapeHTML(appState.nobarMovieText)}"
+                  oninput="handleOptionInput('nobar', this.value)"
+                  placeholder="Ketik judul atau genre film pilihan Caca..."
+                  class="w-full bg-maroonMid/90 border border-goldSoft/45 focus:border-goldSoft rounded-xl px-3.5 py-2.5 text-xs sm:text-sm text-creamWarm placeholder-creamWarm/50 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- Tombol Klaim Kupon -->
+            <button type="button" onclick="handleClaimCoupon()"
+              class="w-full py-3 rounded-xl bg-goldSoft text-maroonDark font-bold text-sm sm:text-base shadow-md hover:brightness-105 active:scale-[0.99] transition-all flex items-center justify-center gap-2">
+              <span>🎟️ Klaim Kupon Ini</span>
+            </button>
+          </div>
+        `;
+      }
+    }
+
+    function handleOptionToggle(type, checked) {
+      if (type === 'mabar') appState.mabarChecked = checked;
+      if (type === 'nobar') appState.nobarChecked = checked;
+    }
+
+    function handleOptionInput(type, val) {
+      if (type === 'mabar') {
+        appState.mabarGameText = val;
+        if (val.trim().length > 0 && !appState.mabarChecked) {
+          appState.mabarChecked = true;
+          const cb = document.getElementById('checkbox-mabar');
+          if (cb) cb.checked = true;
+        }
+      } else if (type === 'nobar') {
+        appState.nobarMovieText = val;
+        if (val.trim().length > 0 && !appState.nobarChecked) {
+          appState.nobarChecked = true;
+          const cb = document.getElementById('checkbox-nobar');
+          if (cb) cb.checked = true;
+        }
+      }
+    }
+
+    function handleClaimCoupon() {
+      if (!appState.mabarChecked && !appState.nobarChecked) {
+        showToastMessage('Centang minimal satu pilihan kupon (Mabar atau Nobar) dulu ya Caca :3');
+        return;
+      }
+      appState.isCouponClaimed = true;
+      syncClosingCouponSummary();
+      const bodyBox = document.getElementById('modal-content-body');
+      renderTreatTicketModal(bodyBox);
+      showToastMessage('Kupon VIP Caca berhasil diklaim! Siap di-screenshot 📸');
+    }
+
+    function resetCouponForm() {
+      appState.isCouponClaimed = false;
+      const bodyBox = document.getElementById('modal-content-body');
+      renderTreatTicketModal(bodyBox);
+    }
+
+    function syncClosingCouponSummary() {
+      const preview = document.getElementById('closing-coupon-preview');
+      const gameLine = document.getElementById('closing-game-line');
+      const movieLine = document.getElementById('closing-movie-line');
+
+      if (!appState.isCouponClaimed) {
+        preview.classList.add('hidden');
+        return;
+      }
+
+      preview.classList.remove('hidden');
+      if (appState.mabarChecked) {
+        const g = appState.mabarGameText.trim() || 'Game Bebas Pilihan Caca';
+        gameLine.textContent = `🎮 Mabar Discord: ${g}`;
+        gameLine.classList.remove('hidden');
+      } else {
+        gameLine.classList.add('hidden');
+      }
+
+      if (appState.nobarChecked) {
+        const m = appState.nobarMovieText.trim() || 'Film / Genre Bebas Pilihan Caca';
+        movieLine.textContent = `🎬 Nobar Discord: ${m}`;
+        movieLine.classList.remove('hidden');
+      } else {
+        movieLine.classList.add('hidden');
+      }
+    }
+
+    function escapeHTML(str) {
+      return str
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // Navigasi Modal
+    function closeDetailModal() {
+      const modal = document.getElementById('detail-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function goToNextSection() {
+      if (appState.activeSection < 4) {
+        openSectionModal(appState.activeSection + 1);
+      } else {
+        closeDetailModal();
+        document.getElementById('closing-section').scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    document.getElementById('detail-modal').addEventListener('click', function (e) {
+      if (e.target === this) {
+        closeDetailModal();
+      }
+    });
+
+    // =========================================================================
+    // INTERAKSI TOMBOL "Masih Ngambek 😤" YANG BERPINDAH AMAN DI DALAM CONTAINER
+    // =========================================================================
+    const sulkButton = document.getElementById('btn-sulking');
+    const playgroundBox = document.getElementById('buttons-playground');
+    const teaseCaptionEl = document.getElementById('tease-caption');
+    const teaseBubbleEl = document.getElementById('tease-bubble');
+
+    function moveSulkingButtonSafely(e) {
+      if (e) e.preventDefault();
+
+      // Update caption godaan secara berurutan
+      teaseCaptionEl.textContent = cuteTeaseCaptions[appState.teaseCounter % cuteTeaseCaptions.length];
+      appState.teaseCounter++;
+
+      teaseBubbleEl.classList.add('scale-105', 'border-goldSoft');
+      setTimeout(() => teaseBubbleEl.classList.remove('scale-105'), 180);
+
+      // Perkecil tombol perlahan (minimal skala 0.72)
+      appState.sulkScale = Math.max(0.72, appState.sulkScale - 0.045);
+
+      // Hitung area aman di dalam container playgroundBox
+      const boxRect = playgroundBox.getBoundingClientRect();
+      sulkButton.style.position = 'absolute';
+
+      const btnW = sulkButton.offsetWidth || 150;
+      const btnH = sulkButton.offsetHeight || 42;
+      const pad = 8;
+
+      const maxLeft = Math.max(pad, boxRect.width - btnW - pad);
+      const maxTop = Math.max(pad, boxRect.height - btnH - pad);
+
+      const nextLeft = Math.floor(pad + Math.random() * (maxLeft - pad));
+      const nextTop = Math.floor(pad + Math.random() * (maxTop - pad));
+
+      sulkButton.style.left = `${nextLeft}px`;
+      sulkButton.style.top = `${nextTop}px`;
+      sulkButton.style.transform = `scale(${appState.sulkScale})`;
+    }
+
+    sulkButton.addEventListener('mouseover', moveSulkingButtonSafely);
+    sulkButton.addEventListener('touchstart', moveSulkingButtonSafely, { passive: false });
+    sulkButton.addEventListener('click', moveSulkingButtonSafely);
+
+    // =========================================================================
+    // INTERAKSI TOMBOL "Iya, Dimaafkan ❤️" & KONFETI FOUR-LEAF CLOVER SIMETRIS
+    // =========================================================================
+    function handleCacaForgives() {
+      playgroundBox.classList.add('hidden');
+      teaseBubbleEl.classList.add('hidden');
+
+      syncClosingCouponSummary();
+      const celebBox = document.getElementById('celebration-box');
+      celebBox.classList.remove('hidden');
+
+      triggerSymmetricalCloverConfetti();
+    }
+
+    function drawFourLeafClover45OnCanvas(ctx, size) {
+      const r = size / 2;
+      ctx.save();
+
+      // Gambar 4 kelopak hati gembung simetris pada sudut 45°, 135°, 225°, 315°
+      const angles = [45, 135, 225, 315];
+      for (let i = 0; i < angles.length; i++) {
+        ctx.save();
+        ctx.rotate((angles[i] * Math.PI) / 180);
+
+        const grad = ctx.createLinearGradient(0, 0, 0, -r);
+        grad.addColorStop(0, '#1B4D3E');
+        grad.addColorStop(1, '#357D49');
+
+        ctx.fillStyle = grad;
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = Math.max(1, size * 0.045);
+
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(-r * 0.32, -r * 0.28, -r * 0.68, -r * 0.56, -r * 0.46, -r * 0.86);
+        ctx.bezierCurveTo(-r * 0.28, -r * 1.06, -r * 0.05, -r * 0.92, 0, -r * 0.72);
+        ctx.bezierCurveTo(r * 0.05, -r * 0.92, r * 0.28, -r * 1.06, r * 0.46, -r * 0.86);
+        ctx.bezierCurveTo(r * 0.68, -r * 0.56, r * 0.32, -r * 0.28, 0, 0);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.restore();
+      }
+
+      // Titik emas di tengah
+      ctx.fillStyle = '#D4AF37';
+      ctx.beginPath();
+      ctx.arc(0, 0, size * 0.085, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.restore();
+    }
+
+    function triggerSymmetricalCloverConfetti() {
+      const canvas = document.getElementById('celebration-confetti-canvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const goldColors = ['#D4AF37', '#FDF8F5', '#2E6F40', '#1B4D3E'];
+
+      for (let i = 0; i < 95; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: -25 - Math.random() * canvas.height * 0.7,
+          size: 18 + Math.random() * 14,
+          vy: 2.4 + Math.random() * 3.8,
+          vx: (Math.random() - 0.5) * 2.5,
+          angle: Math.random() * 360,
+          vAngle: (Math.random() - 0.5) * 5,
+          color: goldColors[Math.floor(Math.random() * goldColors.length)],
+          isClover: Math.random() > 0.22
+        });
+      }
+
+      let frameCount = 0;
+      const totalFrames = 270;
+
+      function renderFrame() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        frameCount++;
+
+        particles.forEach((p) => {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(frameCount * 0.045) * 0.55;
+          p.angle += p.vAngle;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.angle * Math.PI) / 180);
+
+          if (p.isClover) {
+            drawFourLeafClover45OnCanvas(ctx, p.size);
+          } else {
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.roundRect(-p.size / 3.2, -p.size / 4.5, p.size * 0.62, p.size * 0.44, 4);
+            ctx.fill();
+          }
+          ctx.restore();
+        });
+
+        if (frameCount < totalFrames) {
+          requestAnimationFrame(renderFrame);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+
+      renderFrame();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('celebration-confetti-canvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+
+    window.onload = function () {
+      spawnFloatingClovers();
+    };
+  </script>
+</body>
+</html>
